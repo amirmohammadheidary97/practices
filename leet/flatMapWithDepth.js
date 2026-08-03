@@ -4,51 +4,58 @@
  * @return {Array}
  */
 
-let depth2 = 0;
-var flatter = (arr, dp) => {
-  depth2++;
+var fastFlat = (arr, n, dp = 0) => {
   return arr.reduce((accu, x) => {
     if (Array.isArray(x)) {
-      if (depth2 >= dp) accu = accu.concat(x);
+      if (dp >= n) accu.push(x);
       else {
-        const fa = flatter(x, dp);
-        console.log(fa);
+        const newDp = dp + 1;
+        const fa = fastFlat(x, n, newDp);
+        console.log(accu);
 
-        accu.concat(fa);
+        accu.push(...fa);
       }
     } else {
-      console.log(x);
-
       accu.push(x);
     }
     return accu;
   }, []);
 };
 
-console.log(flatter([2, [3, [4]]], 3));
-
-var flat = function (arr, n, depth = 0) {
-  console.log(depth);
-
+var builtInFlat = function (arr, n, depth = 1) {
   if (n == 0) return arr;
   return arr.flatMap((x) => {
-    if (!Array.isArray(x)) return x;
+    if (depth >= n || !Array.isArray(x)) return x;
     if (depth < n) {
-      let newDepth = depth;
-      console.log(n - depth);
-      console.log(depth);
-      return flat(x, n - depth, depth);
-    } else return x;
+      let newDepth = depth + 1;
+      return flat(x, n, newDepth);
+    }
   });
 };
 
-const a = flat(
+const slowFlat = (arr, n, depth = 0) => {
+  if (n == 0) return arr;
+  let arr2 = [];
+  arr.forEach((x) => {
+    if (depth >= n || !Array.isArray(x)) {
+      arr2.push(x);
+    } else {
+      const newDepth = depth + 1;
+      // const newArr = customFlat(x, n, newDepth);
+      arr2.push(...slowFlat(x, n, newDepth));
+    }
+  });
+
+  return arr2;
+};
+
+const a = slowFlat(
   [
     [1, 45, 44, [6, [[88, [99]], 77]]],
     2,
     [3, 4],
     [[5], [6], [[7], [8, [9, [5]]]]],
   ],
-  3,
+  4,
 );
 console.log(a);
