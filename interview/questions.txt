@@ -1,0 +1,53 @@
+
+1. Why does setTimeout inside a for loop with var behave differently than with let?
+
+2. What happens when you try to modify a const object vs const array?
+
+3. Explain why typeof null returns 'object' and how you handle this.
+
+4. How do you check if a variable is actually an array in JavaScript?
+
+5. What's the difference between call, apply, and bind with real examples?
+
+6. Why would you use useCallback and useMemo, and when do they hurt performance?
+
+7. How do you handle memory leaks in React applications?
+
+8. What happens if you don't return anything from useEffect cleanup function?
+
+9. Explain React.StrictMode and why your useEffect runs twice in development.
+
+10. How do you share logic between components without props or context?
+
+11. How do you handle z-index conflicts in large applications?
+
+12. What's the difference between visibility: hidden and display: none for screen readers?
+
+13. How do you create smooth animations that don't block the main thread?
+
+14. Explain why margin collapse happens and how to prevent it.
+
+15. How do you make images responsive without breaking aspect ratios?
+
+16. How do you handle race conditions in API calls?
+
+17. What's your strategy for handling slow internet connections?
+
+18. How do you implement infinite scrolling without performance issues?
+
+19. Explain how you would detect and handle memory leaks in production.
+
+20. How do you make your website work when JavaScript fails to load?
+
+21. User reports a bug that only happens on mobile Safari - how do you debug it?
+
+22. Your app is slow but only for users with older devices - what do you check?
+
+23. How do you handle a situation where your API suddenly starts returning different data?
+
+24. A feature works in development but breaks in production - what's your debugging process?
+
+25. How do you prioritize performance fixes when you have limited time?
+
+
+https://www.frontendinterviewhandbook.com/introduction
